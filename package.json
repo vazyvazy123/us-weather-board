@@ -1,0 +1,45 @@
+{
+  "name": "us-weather-board",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "US city temperature markets on a made-up prediction-market exchange, drawn as thermometer tiles and as an interpolated temperature map.",
+  "homepage": "https://vazyvazy123.github.io/us-weather-board/",
+  "license": "MIT",
+  "keywords": [
+    "canvas",
+    "visualization",
+    "weather",
+    "map",
+    "albers-projection",
+    "interpolation",
+    "prediction-market",
+    "react",
+    "typescript",
+    "vite"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "outline": "node scripts/build-us-outline.mjs"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "@vitejs/plugin-react": "4.3.4",
+    "typescript": "5.6.3",
+    "us-atlas": "3.0.1",
+    "vite": "6.4.5",
+    "vitest": "4.1.12"
+  }
+}
