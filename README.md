@@ -15,31 +15,6 @@ makes no network requests.
 ![Map: the temperature field from about 300 stations, with your money by city](docs/map.png)
 ![City panel: the last 30 hours, the market's temperature and the brackets](docs/panel.png)
 
-## Why it is interesting
-
-- **An equal-area map from public-domain census data.** The lower 48 are the US Census state outlines, projected in an
-  Albers equal-area conic (standard parallels 29.5° and 45.5°) by a build script and stored as TopoJSON-style arcs: every
-  border between two states is kept once and walked forwards by one state and backwards by the other, so neighbours meet
-  exactly and the coast and the borders can be stroked separately. The projection has a closed-form inverse, used to
-  scatter stations evenly by area.
-- **A fixed, perceptual temperature scale.** 0 °F is deep violet and 100 °F red on every view and every day, so a colour
-  always means the same temperature. The anchor colours are joined in OKLab and temperature is laid along that path by
-  arc length, so every degree is the same visible step; the scale is baked into a 1001-entry table (tenths of a degree).
-- **Field interpolation drawn into an ImageData.** Station readings are blended into a grid of 4 px cells with a
-  compactly supported Shepard kernel, w = (1 − d²/R²)² / (d² + s²): smooth, no seams where stations leave the
-  neighbourhood, and only the 5 × 5 buckets (each R / 2 across) around a cell are searched, each row of buckets one run
-  of memory. Only cells on or next to land are worked out. The
-  cells become one pixel each in an ImageData, scaled up with smoothing and clipped to the land path; marching squares
-  over the same grid give the lines every 10°.
-- **The market-implied temperature from a bracket ladder.** Each bracket's price (mid of bid and offer, or the one side
-  quoted) is a probability; spread evenly over the bracket's degrees, they form a distribution whose median is the
-  temperature the market puts at even odds. The generator prices ladders the other way round: a day's high is the larger
-  of what has been read so far and the warmest still to come, so as the day wears on the prices lean onto the reading.
-- **Tiles drawn on canvas from a display list.** Each tile is laid out as a list of bars, lines, dots and labels before
-  anything is drawn, so the layout is unit-tested: every label stays inside its tile and clear of every other at any
-  size. One canvas paints all 24 tiles; an overlay canvas takes the pointer and rings the tile under it, so hovering never
-  repaints the tiles.
-
 ## Running it
 
 ```sh
